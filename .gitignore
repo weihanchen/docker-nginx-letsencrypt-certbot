@@ -1,0 +1,35 @@
+# Let's Encrypt 憑證和相關檔案（包含私鑰，絕對不能上傳）
+certbot/
+
+# Python 相關
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# 環境變數檔案（可能包含敏感資訊）
+.env
+.env.local
+.env.*.local
+
+# IDE 相關
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Docker 相關
+*.log
+
+# 備份檔案
+*.backup
+*.bak
+README.md.backup

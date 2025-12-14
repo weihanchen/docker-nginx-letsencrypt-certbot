@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>HTTPS Demo</h1>
+  <p id="result">Loading...</p>
+
+  <script>
+    fetch('/api')
+      .then(res => res.text())
+      .then(text => {
+        document.getElementById('result').innerText = text
+      })
+      .catch(() => {
+        document.getElementById('result').innerText = 'API error'
+      })
+  </script>
+</body>
+</html>

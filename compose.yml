@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./backend
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    ports:
+      - "8888:80"    # HTTP（用於 Let's Encrypt 驗證 + 重定向）
+      - "8889:443"   # HTTPS（加密連線）
+    volumes:
+      # 掛載憑證目錄（憑證需要持久化儲存）
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    depends_on:
+      - backend
+
+  certbot:
+    image: certbot/certbot
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    # 每 12 小時檢查憑證是否需要續期
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
