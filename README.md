@@ -769,5 +769,4 @@ sudo ufw enable
 - [DuckDNS 官方網站](https://www.duckdns.org/)
 - [Nginx SSL 配置指南](https://nginx.org/en/docs/http/configuring_https_servers.html)
 - [Docker Compose 文件](https://docs.docker.com/compose/)
-
----
+- [💰 Docker 幫你 5 分鐘搞定免費 HTTPS！🤯 Let's Encrypt + Certbot 實戰手冊](https://vocus.cc/article/693e42d3fd89780001375ff7)
